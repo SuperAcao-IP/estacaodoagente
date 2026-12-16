@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Painel de uso · Estação do Agente</title>
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/painel.css">
+</head>
+<body>
+<div class="faixa">Governo do Estado de São Paulo · Secretaria de Desenvolvimento Social · Apoio técnico: FGV Projetos</div>
+<header>
+  <h1>ESTAÇÃO DO AGENTE <small>Painel de uso</small></h1>
+  <div class="acoes oculto" id="acoesTopo">
+    <button class="btn" id="copiar">Copiar resumo para o relatório</button>
+    <button class="btn" id="sair">Sair</button>
+  </div>
+</header>
+
+<form id="porta">
+  <h2>Acesso restrito</h2>
+  <p>Digite a senha do painel. Ela não é gravada em lugar nenhum: vale só enquanto esta página estiver aberta.</p>
+  <input type="password" id="senha" placeholder="Senha" autocomplete="current-password" required>
+  <div class="erro" id="erroPorta"></div>
+  <button class="btn cheio" type="submit">Entrar</button>
+</form>
+
+<main id="painel" class="oculto">
+  <div class="periodo">
+    <span>Período:</span>
+    <button class="btn" data-dias="7">7 dias</button>
+    <button class="btn" data-dias="30" aria-pressed="true">30 dias</button>
+    <button class="btn" data-dias="90">90 dias</button>
+    <button class="btn" data-dias="365">12 meses</button>
+    <button class="btn" id="atualizar">Atualizar</button>
+    <div id="atualizado"></div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="rot">Acessos (sessões)</div><div class="val" id="k-sessoes">–</div><div class="nota" id="k-sessoes-nota"></div></div>
+    <div class="kpi"><div class="rot">Telas vistas</div><div class="val" id="k-telas">–</div><div class="nota" id="k-telas-nota"></div></div>
+    <div class="kpi"><div class="rot">Vídeos abertos</div><div class="val" id="k-videos">–</div><div class="nota" id="k-videos-nota"></div></div>
+    <div class="kpi alerta"><div class="rot">Buscas sem resultado</div><div class="val" id="k-sem">–</div><div class="nota" id="k-sem-nota"></div></div>
+  </div>
+
+  <div class="card">
+    <h2>Acessos por dia</h2>
+    <p class="sub">Sessões únicas em cada dia do período.</p>
+    <div id="grafico"><div id="dica"></div></div>
+  </div>
+
+  <div class="grade">
+    <div class="card caminho">
+      <h2>Caminho de uso</h2>
+      <p class="sub">Das sessões do período, quantas chegaram a cada ação.</p>
+      <div class="linhas" id="l-caminho"></div>
+    </div>
+    <div class="card">
+      <h2>Aparelhos</h2>
+      <p class="sub">Sessões por tipo de aparelho.</p>
+      <div class="linhas" id="l-disp"></div>
+    </div>
+  </div>
+  <div style="height:18px"></div>
+
+  <div class="card">
+    <h2>O que buscaram</h2>
+    <p class="sub">Termos digitados nas buscas. <span class="tag alerta">sem resultado</span> mostra o que as pessoas procuram e o site não tem.</p>
+    <div class="linhas" id="l-buscas"></div>
+    <button class="btn" id="baixarBuscas" style="margin-top:12px">Baixar buscas (CSV)</button>
+  </div>
+
+  <div class="grade">
+    <div class="card"><h2>Telas mais vistas</h2><p class="sub">Vezes que cada tela foi aberta.</p><div class="linhas" id="l-telas"></div></div>
+    <div class="card"><h2>Popups mais abertos</h2><p class="sub">Passos das etapas, módulos e legendas.</p><div class="linhas" id="l-popups"></div></div>
+  </div>
+  <div style="height:18px"></div>
+  <div class="grade">
+    <div class="card"><h2>Vídeos mais assistidos</h2><p class="sub">Cliques para abrir cada vídeo dos Tutoriais SIGMA.</p><div class="linhas" id="l-videos"></div></div>
+    <div class="card"><h2>Documentos e links</h2><p class="sub">Documentos da Biblioteca, WhatsApp de apoio, Oportunidades e outros sites.</p><div class="linhas" id="l-links"></div></div>
+  </div>
+
+  <p class="rodape">Dados anônimos: o site não usa cookies e não guarda nome, e-mail, telefone nem IP. Cada sessão é um identificador aleatório que some quando a aba é fechada; a mesma pessoa em dias diferentes conta como sessões diferentes.</p>
+</main>
+
+<script src="js/painel.js"></script>
+</body>
+</html>
